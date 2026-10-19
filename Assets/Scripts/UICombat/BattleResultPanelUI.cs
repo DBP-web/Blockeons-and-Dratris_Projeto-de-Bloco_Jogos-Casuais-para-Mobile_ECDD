@@ -16,6 +16,12 @@ namespace BlockeonsDratris.UI
         public TextMeshProUGUI goldGainedText;
         public TextMeshProUGUI crystalsGainedText;
 
+        [Header("Textos de Pontuação")]
+        public TextMeshProUGUI victoryScoreText;
+        public TextMeshProUGUI victoryHighScoreText;
+
+        public TextMeshProUGUI defeatScoreText;
+        public TextMeshProUGUI defeatHighScoreText;
         [Header("Botões")]
         public Button retryButton;
         public Button continueButton;
@@ -36,7 +42,21 @@ namespace BlockeonsDratris.UI
             if (continueButton != null)
                 continueButton.onClick.AddListener(OnContinueClicked);
         }
+        // Atualiza a pontuação e o recorde nas telas de resultado.
+        public void ShowScores(int currentScore, int highScore)
+        {
+            if (victoryScoreText != null)
+                victoryScoreText.text = $"Pontuado: {currentScore}";
 
+            if (victoryHighScoreText != null)
+                victoryHighScoreText.text = $"Recorde: {highScore}";
+
+            if (defeatScoreText != null)
+                defeatScoreText.text = $"Pontuado: {currentScore}";
+
+            if (defeatHighScoreText != null)
+                defeatHighScoreText.text = $"Recorde: {highScore}";
+        }
         // Nova versão: recebe os ganhos e exibe na UI
         public void ShowVictory(int goldGained, int crystalsGained)
         {

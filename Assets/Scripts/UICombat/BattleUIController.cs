@@ -99,13 +99,36 @@ namespace BlockeonsDratris.UI
         private void HandleVictory(int goldGained, int crystalsGained)
         {
             if (resultPanel != null)
+            {
+                // Exibe a tela de vitória e as recompensas.
                 resultPanel.ShowVictory(goldGained, crystalsGained);
-        }
 
+                // Exibe a pontuação da partida e o recorde salvo.
+                if (battleManager != null)
+                {
+                    resultPanel.ShowScores(
+                        battleManager.currentScore,
+                        battleManager.HighScore
+                    );
+                }
+            }
+        }
         private void HandleDefeat()
         {
             if (resultPanel != null)
+            {
+                // Exibe a tela de derrota.
                 resultPanel.ShowDefeat();
+
+                // Exibe a pontuação da partida e o recorde salvo.
+                if (battleManager != null)
+                {
+                    resultPanel.ShowScores(
+                        battleManager.currentScore,
+                        battleManager.HighScore
+                    );
+                }
+            }
         }
 
         private void HandleSpecialAbilityDamage(int damage)

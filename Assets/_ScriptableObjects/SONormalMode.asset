@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SONormalMode
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOGameModeConfig
   modeType: 1
-  strongWeight: 33.3
+  strongWeight: 33.4
   neutralWeight: 33.3
   weakWeight: 33.3
