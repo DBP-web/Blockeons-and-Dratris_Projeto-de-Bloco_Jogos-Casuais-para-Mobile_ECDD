@@ -29,6 +29,15 @@ namespace BlockeonsDratris.Combat
         public int totalGoldGained = 0;
         public int totalCrystalsGained = 0;
 
+        [Header("Pontuação")]
+        public int currentScore = 0;
+
+        // Chave usada para salvar o recorde no dispositivo.
+        private const string HighScoreKey = "BlockeonsDratris_HighScore";
+
+        // Permite consultar o recorde salvo.
+        public int HighScore => PlayerPrefs.GetInt(HighScoreKey, 0);
+
         [Header("Configuração de Spawn")]
         public SOSpawnWeightConfig spawnConfig;
         public GameModeType currentMode;
@@ -89,6 +98,7 @@ namespace BlockeonsDratris.Combat
             movesSinceLastCounterAttack = 0;
             totalGoldGained = 0;
             totalCrystalsGained = 0;
+            currentScore = 0;
 
             boardManager.spawner.Initialize(spawnConfig, hero, currentMode);
             boardManager.SetupBoard();
@@ -103,6 +113,17 @@ namespace BlockeonsDratris.Combat
         private void HandleChainStep(List<MatchGroup> matches, int chainIndex)
         {
             if (battleEnded) return;
+            // Soma os blocos eliminados nesta combinação.
+            int matchedBlocks = 0;
+
+            foreach (var group in matches)
+            {
+                matchedBlocks += group.Size;
+            }
+
+            // Cada bloco vale 10 pontos.
+            // Combinações em cadeia recebem um multiplicador maior.
+            currentScore += matchedBlocks * 10 * Mathf.Max(1, chainIndex);
 
             CombatResult result = damageCalculator.CalculateStep(matches, chainIndex);
 
@@ -185,6 +206,9 @@ namespace BlockeonsDratris.Combat
             if (currentEnemyHP <= 0 && !battleEnded)
             {
                 battleEnded = true;
+
+                SaveHighScore();
+
                 boardManager.enabled = false;
 
                 if (playerWallet != null)
@@ -198,8 +222,28 @@ namespace BlockeonsDratris.Combat
             else if (currentHeroHP <= 0 && !battleEnded)
             {
                 battleEnded = true;
+
+                SaveHighScore();
+
                 boardManager.enabled = false;
+
+                // Notifica a interface de que o jogador perdeu.
                 OnDefeat?.Invoke();
+            }
+
+        }
+        // Salva a pontuação somente quando ela supera o recorde anterior.
+        private void SaveHighScore()
+        {
+            if (currentScore > HighScore)
+            {
+                // Registra o novo recorde no armazenamento local.
+                PlayerPrefs.SetInt(HighScoreKey, currentScore);
+
+                // Garante que a alteração seja gravada.
+                PlayerPrefs.Save();
+
+                Debug.Log("Novo recorde salvo: " + currentScore);
             }
         }
     }
