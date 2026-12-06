@@ -27,8 +27,8 @@ MonoBehaviour:
   specialAbilityType: 2
   specialAbilityName: Target Shot
   specialAbilityIcon: {fileID: 21300000, guid: b123bdad4f47a734c80135e456f2d162, type: 3}
-  specialAbilityDurationTurns: 0
-  damageTakenMultiplierWhileActive: 0.25
+  specialAbilityDurationTurns: 5
+  damageTakenMultiplierWhileActive: 0
   spawnBoostPercent: 1
   spawnBoostBlockType: 1
   blocksPerEnergyPointWhileActive: 5
