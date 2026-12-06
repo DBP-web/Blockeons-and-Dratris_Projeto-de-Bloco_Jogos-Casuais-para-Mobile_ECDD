@@ -27,9 +27,9 @@ MonoBehaviour:
   specialAbilityType: 1
   specialAbilityName: Bubble Folding
   specialAbilityIcon: {fileID: 21300000, guid: 1458237dbb3c6d54f8fe9d39c0175d00, type: 3}
-  specialAbilityDurationTurns: 0
+  specialAbilityDurationTurns: 15
   damageTakenMultiplierWhileActive: 0.25
-  spawnBoostPercent: 0.75
+  spawnBoostPercent: 0
   spawnBoostBlockType: 1
   blocksPerEnergyPointWhileActive: 5
   strongBlock: 2
