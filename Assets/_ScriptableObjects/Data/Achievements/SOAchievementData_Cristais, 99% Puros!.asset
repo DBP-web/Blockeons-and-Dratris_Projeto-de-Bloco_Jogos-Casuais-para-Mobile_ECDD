@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 313e70149dfea9446a44378848fa7991, type: 3}
+  m_Name: SOAchievementData_Cristais, 99% Puros!
+  m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOAchievementData
+  id: 2
+  title: Crystals, 99% Pure!
+  description: 'Collect 50 Crystal in a single battle!
+
+
+    Reward: 1000 Crystals'
+  icon: {fileID: -7915549994133802281, guid: c865bf966ce87e04f817faeaf41b01d6, type: 3}
+  conditionType: 2
+  targetValue: 50
+  crystalReward: 1000

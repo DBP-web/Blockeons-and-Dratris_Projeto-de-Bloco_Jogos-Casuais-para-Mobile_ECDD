@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1dfd79c0b2647419568bb5ad917c79, type: 3}
+  m_Name: SOSpawnWeightConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOSpawnWeightConfig
+  rareChance: 15
+  healChance: 50
+  goldChance: 33
+  crystalChance: 17
+  offensiveChance: 75
+  shieldChance: 25
+  gameModes:
+  - {fileID: 11400000, guid: 5029e0063c56ee24aa500c91a1081e14, type: 2}
+  - {fileID: 11400000, guid: 2c59ce9a1dd7d7b4f9dbc53dd4d5968d, type: 2}
+  - {fileID: 11400000, guid: c15e28b3e5703fc44892718ceb21b343, type: 2}
+  offensiveVisuals:
+  - type: 0
+    sprite: {fileID: -6845612757763280173, guid: da77cc171f35d16409f3455b5dd0f41a, type: 3}
+  - type: 1
+    sprite: {fileID: 3447607689186729437, guid: f3b14b71bf55cd943a2815cdf207b1a8, type: 3}
+  - type: 2
+    sprite: {fileID: -3428899906344112765, guid: 830d7633dab0b8349953d373d11663d8, type: 3}
+  supportVisuals:
+  - type: 0
+    sprite: {fileID: 1428147250990949246, guid: 0a33f736496477443b7dabce2b2c762a, type: 3}
+  - type: 1
+    sprite: {fileID: 7409575250604743305, guid: 41c1cbd86d9d2154db7bd01821d27550, type: 3}
+  - type: 2
+    sprite: {fileID: -3353504298615677395, guid: 65e084f1ec2a1c04f86b420d5a05baf5, type: 3}
+  shieldSprite: {fileID: 2304150758300130906, guid: bb59139bc3c5d7a4fabe2c8cc146109a, type: 3}

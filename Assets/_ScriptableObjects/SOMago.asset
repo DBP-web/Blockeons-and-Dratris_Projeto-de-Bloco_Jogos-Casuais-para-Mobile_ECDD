@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2fb2beeaa6c7ef4c9f505fba155240c, type: 3}
+  m_Name: SOMago
+  m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOHeroData
+  heroName: Terminsel
+  classType: 2
+  portrait: {fileID: 9099636792822477653, guid: b2d57b4a035a57641bc21656e5ab68b5, type: 3}
+  maxHP: 100
+  maxShield: 100
+  baseDamage: 10
+  strength: 0
+  intelligence: 0
+  dexterity: 0
+  maxEnergy: 50
+  specialAbilityCost: 50
+  specialAbilityDamage: 500
+  specialAbilityType: 1
+  specialAbilityName: Bubble Folding
+  specialAbilityIcon: {fileID: 21300000, guid: 1458237dbb3c6d54f8fe9d39c0175d00, type: 3}
+  specialAbilityDurationTurns: 0
+  damageTakenMultiplierWhileActive: 0.25
+  spawnBoostPercent: 0.75
+  spawnBoostBlockType: 1
+  blocksPerEnergyPointWhileActive: 5
+  strongBlock: 2
+  neutralBlock: 0
+  weakBlock: 1
