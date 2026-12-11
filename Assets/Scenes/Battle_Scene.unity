@@ -1549,8 +1549,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 187.76, y: 68.42}
-  m_SizeDelta: {x: 199.45, y: 226.74}
+  m_AnchoredPosition: {x: 187.76, y: 93.007}
+  m_SizeDelta: {x: 199.45, y: 279.02}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &138541887
 MonoBehaviour:
@@ -1599,15 +1599,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
-  m_fontSizeBase: 15
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1761,8 +1761,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.583, y: 98.2}
-  m_SizeDelta: {x: 322.775, y: 82.1}
+  m_AnchoredPosition: {x: -0.583, y: 93.37}
+  m_SizeDelta: {x: 322.775, y: 63}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &144382700
 MonoBehaviour:
@@ -2310,7 +2310,7 @@ MonoBehaviour:
     topRight: {r: 1, g: 1, b: 1, a: 1}
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 11400000, guid: 479a66fa4b094512a62b0a8e553ad95a, type: 2}
+  m_fontColorGradientPreset: {fileID: 11400000, guid: 75059995da8512d49bec12482207be05, type: 2}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
@@ -2584,7 +2584,7 @@ MonoBehaviour:
     topRight: {r: 1, g: 1, b: 1, a: 1}
     bottomLeft: {r: 1, g: 1, b: 1, a: 1}
     bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 11400000, guid: 479a66fa4b094512a62b0a8e553ad95a, type: 2}
+  m_fontColorGradientPreset: {fileID: 11400000, guid: 75059995da8512d49bec12482207be05, type: 2}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
@@ -2791,135 +2791,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 243401299}
   m_CullTransparentMesh: 1
---- !u!1 &245791562
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 245791564}
-  - component: {fileID: 245791563}
-  m_Layer: 0
-  m_Name: Ambiance - caverna
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!82 &245791563
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 245791562}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: eb1299b8b71a091408ad7a1297a3ec8a, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.15
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 189
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &245791564
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 245791562}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &250783013
 GameObject:
   m_ObjectHideFlags: 0
@@ -4618,6 +4489,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Combat.DamageCalculator
   heroData: {fileID: 0}
   energyPerBlock: 1
+  shopCatalog:
+  - {fileID: 11400000, guid: 044aa548b41dda64ea66af7f013cad0f, type: 2}
+  - {fileID: 11400000, guid: 7e073441cc46d664f878e770c5e7e2ab, type: 2}
+  - {fileID: 11400000, guid: 135e9e96e055b164ebe4d5d01f901b80, type: 2}
+  - {fileID: 11400000, guid: f40bd971ac5092d448962399aeca3d29, type: 2}
 --- !u!4 &495788447
 Transform:
   m_ObjectHideFlags: 0
@@ -4691,8 +4567,8 @@ MonoBehaviour:
   boardManager: {fileID: 1824417288}
   totalDuration: 2
   pulses: 2
-  glowColor: {r: 1, g: 0.9807297, b: 0.6273585, a: 1}
-  glowScale: 1.12
+  glowColor: {r: 0.99356526, g: 1, b: 0.6556604, a: 1}
+  glowScale: 1.2
 --- !u!114 &495788452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4708,7 +4584,7 @@ MonoBehaviour:
   tutorialTracker: {fileID: 495788450}
   specialButtonGraphic: {fileID: 933850401}
   spBarFillGraphic: {fileID: 408111408}
-  glowColor: {r: 0.99364233, g: 1, b: 0.5613208, a: 1}
+  glowColor: {r: 0.5707547, g: 0.68849766, b: 1, a: 1}
   pulseDuration: 0.6
   buttonScaleBoost: 1.08
 --- !u!1 &517265198
@@ -5144,8 +5020,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 187.94666, y: 68.39331}
-  m_SizeDelta: {x: 242.8, y: 293.67}
+  m_AnchoredPosition: {x: 187.94666, y: 92.6}
+  m_SizeDelta: {x: 242.8, y: 366.28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &583402005
 MonoBehaviour:
@@ -5275,7 +5151,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &585625964
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7157,16 +7033,30 @@ MonoBehaviour:
   boardManager: {fileID: 1824417288}
   sword: {fileID: 8300000, guid: 1ad53a63421ab654facc309a109f6ece, type: 3}
   bowShot: {fileID: 8300000, guid: 16f7516a63654074fbf8a3a4f78d4cc8, type: 3}
-  cancel: {fileID: 8300000, guid: 97a771bce499323488e43075ced7f30b, type: 3}
-  heroHurt: {fileID: 8300000, guid: fae34093eb6859742b1b5c265d3a43aa, type: 3}
-  enemyHurt: {fileID: 8300000, guid: 4a002a1c6becaf04ba5827d999575f79, type: 3}
-  heal: {fileID: 8300000, guid: 28222cfca1227924cac3882ff1ed4015, type: 3}
   vial: {fileID: 8300000, guid: a5ec47b16c19e5847a86bd29cf09d18d, type: 3}
   shield: {fileID: 8300000, guid: 95258d5b04b85f4468f41221ac2d415e, type: 3}
+  crystal: {fileID: 8300000, guid: 51d3d9905d7eed84c89b1e73cbdfc380, type: 3}
+  gold: {fileID: 8300000, guid: 44db1f89c3889ae41b03fb86f44a92e3, type: 3}
+  heal: {fileID: 8300000, guid: 28222cfca1227924cac3882ff1ed4015, type: 3}
+  cancel: {fileID: 8300000, guid: 97a771bce499323488e43075ced7f30b, type: 3}
+  heroHurt: {fileID: 8300000, guid: fae34093eb6859742b1b5c265d3a43aa, type: 3}
+  monsterAttack: {fileID: 8300000, guid: cf063bf6072013742bb8ae313ff428de, type: 3}
+  enemyHurt: {fileID: 8300000, guid: 4a002a1c6becaf04ba5827d999575f79, type: 3}
   special: {fileID: 8300000, guid: 2774ef269d61aec4981afa4d2018ca44, type: 3}
-  specialAttack: {fileID: 8300000, guid: 8d41463566fbae548a6600f18b6c8e5f, type: 3}
   victory: {fileID: 8300000, guid: be7a3e88481e90a479418caf8bb994b9, type: 3}
   defeat: {fileID: 8300000, guid: feb9e7223c84be842885cc2b9f7be48a, type: 3}
+  warriorShout: {fileID: 8300000, guid: 3e4906d57f6c5ef448c9a9d24b875836, type: 3}
+  warriorSlash: {fileID: 8300000, guid: a0ff86cbd9d173345a4ff4e4ee1a3870, type: 3}
+  beastRoar: {fileID: 8300000, guid: 0e8aef99c2948b042ae541d68b549b8c, type: 3}
+  archerShout: {fileID: 8300000, guid: df992282b27d519419096649d48791c7, type: 3}
+  archerShot: {fileID: 8300000, guid: f54bf48e2e4deb94ba5399dceaffcb34, type: 3}
+  mageShout: {fileID: 8300000, guid: 34db603070b2a174ca37948d5fa7568e, type: 3}
+  mageSpell: {fileID: 8300000, guid: 86ea92531e411d04ca5448031f13372e, type: 3}
+  chainAwesome: {fileID: 8300000, guid: 829a7d063398a95409177f8e4f8d7b80, type: 3}
+  chainEpic: {fileID: 8300000, guid: b5c3f470767dd0b42b8360f64f7b14f3, type: 3}
+  chainMemorable: {fileID: 8300000, guid: bfc1642c4ca947f41b1479e60c5d87fe, type: 3}
+  chainUnforgettable: {fileID: 8300000, guid: 2ec5bafeb70780746bb72060c8f5c348, type: 3}
+  chainUnimaginable: {fileID: 8300000, guid: 6dec81ad27d0a7148820d1edd83a53db, type: 3}
 --- !u!4 &978740339
 Transform:
   m_ObjectHideFlags: 0
@@ -7785,8 +7675,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 187.94666, y: 74.01999}
-  m_SizeDelta: {x: 242.8, y: 276.8}
+  m_AnchoredPosition: {x: 187.94666, y: 98}
+  m_SizeDelta: {x: 242.8, y: 353.47}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1043244307
 MonoBehaviour:
@@ -8736,7 +8626,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 187.94666, y: 176.00003}
+  m_AnchoredPosition: {x: 187.94666, y: 224}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1213142554
@@ -9062,7 +8952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.82970893, b: 0, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9254,7 +9144,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1341863749
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11529,14 +11419,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.9160186, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4473841763632299001, guid: 2397ae91bb6d85f4982107143a4a84ba, type: 3}
+  m_Sprite: {fileID: -2261724030809186331, guid: e30ccf797bfe6714489b61a924cd694d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -12114,8 +12004,9 @@ MonoBehaviour:
   tutorialFailedText: {fileID: 144382700}
   tutorialFailedMessage: You won, but didn't complete the mission. Try again to earn
     stars and advance!
+  firstStageIndexWithInterstitial: 5
   highScoreText: {fileID: 1341863750}
-  newRecordLabel: {fileID: 22439979}
+  newRecordLabel: {fileID: 1341863748}
   retryButton: {fileID: 1489139814}
   continueButton: {fileID: 638825937}
   mapSceneName: Map_Scene
@@ -13617,135 +13508,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035977924}
   m_CullTransparentMesh: 1
---- !u!1 &2056915027
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2056915029}
-  - component: {fileID: 2056915028}
-  m_Layer: 0
-  m_Name: Ambiance - vento
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!82 &2056915028
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056915027}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f72ece88151236a42b6f65c373dc63f3, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.5
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 189
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &2056915029
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2056915027}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2057864215
 GameObject:
   m_ObjectHideFlags: 0
@@ -14399,6 +14161,11 @@ MonoBehaviour:
   spawnConfig: {fileID: 0}
   heroData: {fileID: 0}
   currentGameMode: 1
+  shopCatalog:
+  - {fileID: 11400000, guid: 044aa548b41dda64ea66af7f013cad0f, type: 2}
+  - {fileID: 11400000, guid: 7e073441cc46d664f878e770c5e7e2ab, type: 2}
+  - {fileID: 11400000, guid: 135e9e96e055b164ebe4d5d01f901b80, type: 2}
+  - {fileID: 11400000, guid: f40bd971ac5092d448962399aeca3d29, type: 2}
 --- !u!4 &2116129844
 Transform:
   m_ObjectHideFlags: 0
@@ -14461,6 +14228,4 @@ SceneRoots:
   - {fileID: 1307168870}
   - {fileID: 793834342}
   - {fileID: 1546901927}
-  - {fileID: 2056915029}
-  - {fileID: 245791564}
   - {fileID: 1877418660}
