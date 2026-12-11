@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOAchievementData
   id: 2
   title: Crystals, 99% Pure!
-  description: 'Collect 50 Crystal in a single battle!
+  description: 'Collect 300 Crystals in battles!
 
 
-    Reward: 1000 Crystals'
+    Reward: 200 Crystals'
   icon: {fileID: -7915549994133802281, guid: c865bf966ce87e04f817faeaf41b01d6, type: 3}
   conditionType: 2
-  targetValue: 50
-  crystalReward: 1000
+  targetValue: 300
+  crystalReward: 200

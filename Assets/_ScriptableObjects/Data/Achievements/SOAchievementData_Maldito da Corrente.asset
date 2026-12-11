@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOAchievementData
   id: 3
   title: Accursed of the Chain!
-  description: 'Obtain a Chain Length of 10 a single battle!
-
-
-    Reward: 500 Crystals'
+  description: "Obtain a Chain Length of \n12X in a single battle!\n\nReward: 500
+    Crystals"
   icon: {fileID: 1524868893235222865, guid: a78f14a085414884e9963170595d0b02, type: 3}
   conditionType: 0
-  targetValue: 10
+  targetValue: 12
   crystalReward: 500

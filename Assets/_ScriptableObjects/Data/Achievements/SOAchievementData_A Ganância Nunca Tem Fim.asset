@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOAchievementData
   id: 1
   title: Greed Never Ends!
-  description: 'Collect 500 gold in a single battle!
+  description: 'Collect 500 gold in battles!
 
 
-    Reward: 200 Crystals'
+    Reward: 300 Crystals'
   icon: {fileID: -5457811278008978806, guid: 56bb10228a8a98d45b0059f20e63ce04, type: 3}
   conditionType: 1
   targetValue: 500
-  crystalReward: 200
+  crystalReward: 300
