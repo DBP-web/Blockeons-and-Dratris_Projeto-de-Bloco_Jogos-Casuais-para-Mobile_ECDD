@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOShopItem
   itemId: 1
   displayName: Might Battle Potion Blockeon
-  icon: {fileID: 6225794807382171761, guid: 75eb1010e2d9f20499334166961a8856, type: 3}
+  icon: {fileID: -6183660623023288382, guid: 79375497c2f060a44b04121bc6497e2e, type: 3}
   itemType: 1
-  currency: 0
-  price: 1500
+  currency: 1
+  price: 500
   relatedBlockType: 2
+  blockSprite: {fileID: -6183660623023288382, guid: 79375497c2f060a44b04121bc6497e2e, type: 3}
+  damageMultiplier: 3

@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOShopItem
   itemId: 3
   displayName: Might Sword Blockeon
-  icon: {fileID: -1015490715828481696, guid: 6b67c019783ac784db191eef4f70ac7d, type: 3}
+  icon: {fileID: -3170711006674744507, guid: 398918153041a904eb24f62fa3c695f0, type: 3}
   itemType: 1
-  currency: 0
-  price: 1500
-  relatedBlockType: 2
+  currency: 1
+  price: 500
+  relatedBlockType: 0
+  blockSprite: {fileID: -3170711006674744507, guid: 398918153041a904eb24f62fa3c695f0, type: 3}
+  damageMultiplier: 3

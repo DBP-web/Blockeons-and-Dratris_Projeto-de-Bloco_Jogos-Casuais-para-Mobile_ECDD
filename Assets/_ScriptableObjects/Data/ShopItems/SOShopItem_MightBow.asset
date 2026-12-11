@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockeonsDratris.Data.SOShopItem
   itemId: 2
   displayName: Might Bow Blockeon
-  icon: {fileID: -6207806195427625862, guid: 9dca238956b1ba342ac05d36737bc461, type: 3}
+  icon: {fileID: -3302702293659618047, guid: c14070524b553734293fae2393b29979, type: 3}
   itemType: 1
-  currency: 0
-  price: 1500
+  currency: 1
+  price: 500
   relatedBlockType: 1
+  blockSprite: {fileID: -3302702293659618047, guid: c14070524b553734293fae2393b29979, type: 3}
+  damageMultiplier: 3
