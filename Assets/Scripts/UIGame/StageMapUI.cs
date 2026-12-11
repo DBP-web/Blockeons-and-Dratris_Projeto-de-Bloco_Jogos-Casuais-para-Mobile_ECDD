@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
@@ -20,15 +20,18 @@ namespace BlockeonsDratris.UI
         public SOStageData stageData;
         public Button nodeButton;
         public GameObject lockedIcon;
-        public GameObject characterMarker; // o ícone do personagem "em cima" do marco atual
+        public GameObject characterMarker; // ícone do personagem "em cima" do marco atual
 
         [Header("Estrelas")]
-        public GameObject starsRoot;       // o objeto "Stars" do nó
+        public GameObject starsRoot;       // objeto "Stars" do nó
         public MapStarSlot[] stars = new MapStarSlot[3];
     }
 
     public class StageMapUI : MonoBehaviour
     {
+        private const string LastSelectedKey = "Map_LastSelectedStageIndex";
+        private const string LastBattleKey = "Map_LastBattleStageIndex";
+
         [Header("Nós do Mapa (ordem sequencial)")]
         public StageNodeUI[] stageNodes;
 
@@ -47,205 +50,369 @@ namespace BlockeonsDratris.UI
         [Header("Painéis")]
         public GameObject backpackPanel;
         public GameObject shopPanel;
+        public GameObject settingsPanel;   // painel de settings do mapa (opcional)
+        public Button closeMissionButton;
 
-        [Header("Dependências")]
-        public SOHeroData selectedHero; // vindo da tela de seleção de personagem
-        public MapDragController mapDragController;
+        [Header("Vigor")]
+        [Tooltip("HUD de vigor (fica cinza em fases de tutorial)")]
+        public VigorHudUI vigorHud;
+        [Tooltip("Popup mostrado ao tentar lutar sem vigor")]
+        public NoVigorPopupUI noVigorPopup;
+
+        [Header("Mapa (centralização)")]
+        [Tooltip("Controlador de arrastar do mapa (usado para centralizar na fase)")]
+        public MapDragController mapDrag;
+        [Tooltip("Pino que fica sobre a fase selecionada. Deve ser filho do mapa.")]
+        public RectTransform pinRect;
 
         [Header("Cena de Batalha")]
         public string battleSceneName = "Battle_Scene";
 
         private int selectedStageIndex = -1;
 
+        // ------------------------------------------------------------
+        // CICLO DE VIDA
+        // ------------------------------------------------------------
+
         void Awake()
         {
-            missionButton.onClick.AddListener(OnMissionButtonClicked);
-            combatButton.onClick.AddListener(OnCombatClicked);
-            backpackButton.onClick.AddListener(() => backpackPanel.SetActive(true));
-            shopButton.onClick.AddListener(() => shopPanel.SetActive(true));
+            MapWindowManager.Reset(); // limpa estado de uma visita anterior ao mapa
 
-            combatButton.interactable = false;
+            if (missionButton != null) missionButton.onClick.AddListener(OnMissionButtonClicked);
+            if (closeMissionButton != null) closeMissionButton.onClick.AddListener(CloseMissionPanel);
+            if (combatButton != null) combatButton.onClick.AddListener(OnCombatClicked);
+            if (backpackButton != null) backpackButton.onClick.AddListener(() => MapWindowManager.TryOpen(backpackPanel));
+            if (shopButton != null) shopButton.onClick.AddListener(() => MapWindowManager.TryOpen(shopPanel));
 
-            if (missionAlert != null)
-                missionAlert.SetActive(false);
+            for (int i = 0; i < stageNodes.Length; i++)
+            {
+                int index = i;
+                if (stageNodes[i].nodeButton != null)
+                    stageNodes[i].nodeButton.onClick.AddListener(() => OnNodeClicked(index));
+            }
+
+            if (missionPanel != null) missionPanel.SetActive(false);
+            if (backpackPanel != null) backpackPanel.SetActive(false);
+            if (shopPanel != null) shopPanel.SetActive(false);
+            if (settingsPanel != null) settingsPanel.SetActive(false);
         }
 
-        void Start()
+        IEnumerator Start()
         {
-            selectedHero = GameCore.Instance.selectedHero;
+            RefreshAllNodes();
 
-            int unlockedIndex = SaveSystem.Data.highestUnlockedStageIndex;
+            int startIndex = GetStartStageIndex();
+            SelectStage(startIndex);
+
+            // Espera o layout do Canvas terminar para centralizar com medidas corretas
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            FocusOnSelected();
+        }
+
+        // ------------------------------------------------------------
+        // ESTADO DO MAPA
+        // ------------------------------------------------------------
+
+        private SOHeroData CurrentHero
+        {
+            get { return GameCore.Instance != null ? GameCore.Instance.selectedHero : null; }
+        }
+
+        private string HeroName
+        {
+            get { return CurrentHero != null ? CurrentHero.heroName : ""; }
+        }
+
+        private int GetStars(SOStageData data)
+        {
+            if (data == null) return 0;
+            return SaveSystem.GetStars(HeroName, data.stageIndex);
+        }
+
+        private bool IsCompleted(SOStageData data)
+        {
+            return GetStars(data) > 0;
+        }
+
+        private bool IsStageUnlocked(int index)
+        {
+            var data = stageNodes[index].stageData;
+            if (data == null) return false;
+            return data.stageIndex <= SaveSystem.Data.highestUnlockedStageIndex;
+        }
+
+        private void RefreshAllNodes()
+        {
+            int currentIndex = GetCurrentStageIndex();
 
             for (int i = 0; i < stageNodes.Length; i++)
             {
                 var node = stageNodes[i];
-                bool unlocked = node.stageData.stageIndex <= unlockedIndex;
+                if (node.stageData == null) continue;
 
-                node.lockedIcon.SetActive(!unlocked);
-                node.nodeButton.interactable = unlocked;
+                bool unlocked = IsStageUnlocked(i);
 
-                node.characterMarker.SetActive(false);
+                if (node.lockedIcon != null) node.lockedIcon.SetActive(!unlocked);
+                if (node.nodeButton != null) node.nodeButton.interactable = unlocked;
+                if (node.characterMarker != null) node.characterMarker.SetActive(i == currentIndex);
 
-                RefreshNodeStars(node, unlocked);
-
-                int capturedIndex = i;
-                node.nodeButton.onClick.RemoveAllListeners();
-                node.nodeButton.onClick.AddListener(() => OnStageNodeClicked(capturedIndex));
+                RefreshStars(node);
             }
-
-            // Seleciona automaticamente o primeiro estágio desbloqueado mais avançado
-            SelectStage(FindHighestUnlockedNodeIndex());
-            StartCoroutine(CenterMapOnInitialStage());
         }
 
-        private void RefreshNodeStars(StageNodeUI node, bool unlocked)
+        private void RefreshStars(StageNodeUI node)
         {
             if (node.starsRoot == null) return;
 
-            string heroName = selectedHero != null ? selectedHero.heroName : "";
-            int earned = unlocked
-                ? SaveSystem.GetStars(heroName, node.stageData.stageIndex)
-                : 0;
-
-            node.starsRoot.SetActive(unlocked);
-
-            if (node.stars == null) return;
+            int earned = GetStars(node.stageData);
+            node.starsRoot.SetActive(earned > 0);
 
             for (int s = 0; s < node.stars.Length; s++)
             {
-                var slot = node.stars[s];
-                if (slot == null || slot.starShow == null) continue;
-                slot.starShow.SetActive(s < earned);
+                if (node.stars[s] == null || node.stars[s].starShow == null) continue;
+                node.stars[s].starShow.SetActive(s < earned);
             }
         }
 
-        private int FindHighestUnlockedNodeIndex()
+        /// <summary>Primeira fase desbloqueada ainda sem estrelas; se tudo foi vencido, a última.</summary>
+        private int GetCurrentStageIndex()
         {
-            int best = 0;
-            int bestStageIndex = -1;
-
             for (int i = 0; i < stageNodes.Length; i++)
             {
-                if (stageNodes[i].nodeButton.interactable && stageNodes[i].stageData.stageIndex > bestStageIndex)
-                {
-                    bestStageIndex = stageNodes[i].stageData.stageIndex;
-                    best = i;
-                }
+                var data = stageNodes[i].stageData;
+                if (data == null) continue;
+                if (!IsStageUnlocked(i)) break;
+                if (!IsCompleted(data)) return i;
             }
 
-            return best;
+            for (int i = stageNodes.Length - 1; i >= 0; i--)
+                if (stageNodes[i].stageData != null && IsStageUnlocked(i))
+                    return i;
+
+            return 0;
         }
 
-        private void OnStageNodeClicked(int nodeIndex)
+        /// <summary>
+        /// Decide em qual fase o mapa abre:
+        /// - Sem seleção salva: fase atual do progresso.
+        /// - Seleção salva inválida/bloqueada: fase atual do progresso.
+        /// - Se você acabou de vencer a fase em que entrou em batalha e o progresso
+        ///   avançou para uma fase nova, abre na nova.
+        /// - Caso contrário, abre na última fase selecionada.
+        /// </summary>
+        private int GetStartStageIndex()
         {
-            if (!stageNodes[nodeIndex].nodeButton.interactable) return;
-            SelectStage(nodeIndex);
+            int current = GetCurrentStageIndex();
+
+            if (!PlayerPrefs.HasKey(LastSelectedKey))
+                return current;
+
+            int savedArrayIndex = FindArrayIndexByStageIndex(PlayerPrefs.GetInt(LastSelectedKey));
+            if (savedArrayIndex < 0 || !IsStageUnlocked(savedArrayIndex))
+                return current;
+
+            var savedData = stageNodes[savedArrayIndex].stageData;
+            var currentData = stageNodes[current].stageData;
+
+            bool progressedPastSaved =
+                savedData != null && currentData != null &&
+                currentData.stageIndex > savedData.stageIndex &&
+                IsCompleted(savedData) &&
+                PlayerPrefs.GetInt(LastBattleKey, -1) == savedData.stageIndex;
+
+            return progressedPastSaved ? current : savedArrayIndex;
         }
 
-        private void SelectStage(int nodeIndex)
+        private int FindArrayIndexByStageIndex(int stageIndex)
         {
-            selectedStageIndex = nodeIndex;
-
-            // Move o marcador do personagem para o nó selecionado
-            foreach (var node in stageNodes)
-                node.characterMarker.SetActive(false);
-
-            stageNodes[nodeIndex].characterMarker.SetActive(true);
-
-            // Atualiza o botão de missão com a descrição da fase em questão
-            var stage = stageNodes[nodeIndex].stageData;
-            missionDescriptionText.text = stage.missionDescription;
-
-            // Trocar de fase fecha o painel para não mostrar descrição de outra fase
-            if (missionPanel != null)
-                missionPanel.SetActive(false);
-
-            combatButton.interactable = true;
-
-            RefreshMissionAlert();
-        }
-
-        // ---------- Missão / indicador ----------
-
-        private void OnMissionButtonClicked()
-        {
-            bool willOpen = !missionPanel.activeSelf;
-            missionPanel.SetActive(willOpen);
-
-            // Só marca como lida ao ABRIR, e apenas se o jogador está na fase mais nova
-            if (willOpen && IsOnNewestStage())
+            for (int i = 0; i < stageNodes.Length; i++)
             {
-                string heroName = selectedHero != null ? selectedHero.heroName : "";
-                int stageIndex = stageNodes[selectedStageIndex].stageData.stageIndex;
+                var data = stageNodes[i].stageData;
+                if (data != null && data.stageIndex == stageIndex) return i;
+            }
+            return -1;
+        }
 
-                if (!SaveSystem.IsMissionRead(heroName, stageIndex))
-                    SaveSystem.MarkMissionRead(heroName, stageIndex);
+        // ------------------------------------------------------------
+        // CENTRALIZAÇÃO E PINO
+        // ------------------------------------------------------------
+
+        private RectTransform GetSelectedNodeRect()
+        {
+            if (selectedStageIndex < 0 || selectedStageIndex >= stageNodes.Length) return null;
+            var btn = stageNodes[selectedStageIndex].nodeButton;
+            return btn != null ? btn.GetComponent<RectTransform>() : null;
+        }
+
+        private void MovePinToSelected()
+        {
+            if (pinRect == null) return;
+            var target = GetSelectedNodeRect();
+            if (target == null) return;
+
+            pinRect.position = target.position;
+        }
+
+        private void FocusOnSelected()
+        {
+            var target = GetSelectedNodeRect();
+            if (target == null) return;
+
+            MovePinToSelected();
+
+            if (mapDrag != null)
+            {
+                mapDrag.FocusOn(target);
+                // Reaplica o pino depois que o mapa se moveu
+                MovePinToSelected();
+            }
+        }
+        // ------------------------------------------------------------
+        // SELEÇÃO DE FASE
+        // ------------------------------------------------------------
+
+        private void OnNodeClicked(int index)
+        {
+            if (MapWindowManager.IsAnyOpen) return;
+            if (!IsStageUnlocked(index)) return;
+            SelectStage(index);
+            MovePinToSelected();
+        }
+
+        private void SelectStage(int index)
+        {
+            if (index < 0 || index >= stageNodes.Length) return;
+
+            selectedStageIndex = index;
+            var data = stageNodes[index].stageData;
+
+            for (int i = 0; i < stageNodes.Length; i++)
+                if (stageNodes[i].characterMarker != null)
+                    stageNodes[i].characterMarker.SetActive(i == index);
+
+            // Persiste a última fase selecionada
+            if (data != null)
+            {
+                PlayerPrefs.SetInt(LastSelectedKey, data.stageIndex);
+                PlayerPrefs.Save();
             }
 
             RefreshMissionAlert();
+            RefreshVigorHud();
         }
 
-        // O jogador está na fase mais avançada desbloqueada?
-        private bool IsOnNewestStage()
+        // ------------------------------------------------------------
+        // MISSÃO
+        // ------------------------------------------------------------
+
+        private SOStageData SelectedStageData
         {
-            if (selectedStageIndex < 0) return false;
-            return selectedStageIndex == FindHighestUnlockedNodeIndex();
+            get
+            {
+                if (selectedStageIndex < 0 || selectedStageIndex >= stageNodes.Length) return null;
+                return stageNodes[selectedStageIndex].stageData;
+            }
         }
 
-        // O alerta depende da fase mais nova, não da selecionada:
-        // voltar para uma fase anterior NÃO remove o alerta da fase nova.
         private void RefreshMissionAlert()
         {
             if (missionAlert == null) return;
 
-            string heroName = selectedHero != null ? selectedHero.heroName : "";
-            int newestNode = FindHighestUnlockedNodeIndex();
-            int newestStageIndex = stageNodes[newestNode].stageData.stageIndex;
-
-            bool unread = !SaveSystem.IsMissionRead(heroName, newestStageIndex);
-            missionAlert.SetActive(unread);
+            var data = SelectedStageData;
+            bool show = data != null && !SaveSystem.IsMissionRead(HeroName, data.stageIndex);
+            missionAlert.SetActive(show);
         }
+
+        private void OnMissionButtonClicked()
+        {
+            // Se a missão já está aberta, o botão da HUD fecha
+            if (missionPanel != null && missionPanel.activeSelf)
+            {
+                CloseMissionPanel();
+                return;
+            }
+
+            var data = SelectedStageData;
+            if (data == null) return;
+
+            if (!MapWindowManager.TryOpen(missionPanel)) return;
+
+            if (missionDescriptionText != null)
+                missionDescriptionText.text = data.missionDescription;
+
+            SaveSystem.MarkMissionRead(HeroName, data.stageIndex);
+            RefreshMissionAlert();
+        }
+
+        public void CloseMissionPanel()
+        {
+            MapWindowManager.Close(missionPanel);
+        }
+
+        // ------------------------------------------------------------
+        // VIGOR
+        // ------------------------------------------------------------
+
+        private bool IsFreeTutorial(SOStageData data)
+        {
+            if (data == null) return false;
+            return data.IsTutorial && !IsCompleted(data);
+        }
+
+        private void RefreshVigorHud()
+        {
+            if (vigorHud == null) return;
+            vigorHud.SetDisabledMode(IsFreeTutorial(SelectedStageData));
+        }
+
+        // ------------------------------------------------------------
+        // COMBATE
+        // ------------------------------------------------------------
 
         private void OnCombatClicked()
         {
-            if (selectedStageIndex < 0) return;
+            if (MapWindowManager.IsAnyOpen) return;
 
-            var stage = stageNodes[selectedStageIndex].stageData;
-            GameCore.Instance.SetSelection(selectedHero, stage.enemyData, stage.stageIndex, stage);
+            var data = SelectedStageData;
+            if (data == null) return;
+            if (GameCore.Instance == null || GameCore.Instance.selectedHero == null)
+            {
+                Debug.LogError("[StageMapUI] GameCore ou herói selecionado ausente. Comece pela CharacterSelect_Scene.");
+                return;
+            }
 
-            PlayerPrefs.SetString("CurrentStageObjective", stage.missionDescription);
+            // Tutoriais inéditos são grátis; batalhas comuns custam 1 vigor
+            if (!IsFreeTutorial(data))
+            {
+                if (!VigorSystem.TryConsume())
+                {
+                    if (noVigorPopup != null) noVigorPopup.Open();
+                    return;
+                }
+            }
+
+            StartBattle(data);
+        }
+
+        private void StartBattle(SOStageData data)
+        {
+            // Registra a fase em que entramos em batalha (usada para avançar o mapa após vitória)
+            PlayerPrefs.SetInt(LastBattleKey, data.stageIndex);
+            PlayerPrefs.SetInt(LastSelectedKey, data.stageIndex);
+
+            // Objetivo exibido na Battle_Scene (lido como string pelo BattleUIController e SettingsPanelUI)
+            PlayerPrefs.SetString("CurrentStageObjective", data.missionDescription);
             PlayerPrefs.Save();
+
+            GameCore.Instance.SetSelection(
+                GameCore.Instance.selectedHero,
+                data.enemyData,
+                data.stageIndex,
+                data
+            );
 
             SceneManager.LoadScene(battleSceneName);
         }
-
-        private IEnumerator CenterMapOnInitialStage()
-        {
-            // Espera o Canvas posicionar os elementos antes de calcular o centro.
-            yield return null;
-            Canvas.ForceUpdateCanvases();
-
-            if (mapDragController == null)
-                mapDragController = FindAnyObjectByType<MapDragController>();
-
-            if (mapDragController == null || selectedStageIndex < 0)
-            {
-                Debug.LogWarning("[StageMapUI] MapDragController ou fase selecionada não encontrado.", this);
-                yield break;
-            }
-
-            var selectedNode = stageNodes[selectedStageIndex];
-
-            RectTransform target = null;
-
-            if (selectedNode.characterMarker != null)
-                target = selectedNode.characterMarker.GetComponent<RectTransform>();
-
-            if (target == null && selectedNode.nodeButton != null)
-                target = selectedNode.nodeButton.GetComponent<RectTransform>();
-
-            mapDragController.CenterOnTarget(target);
-        }
-
     }
 }

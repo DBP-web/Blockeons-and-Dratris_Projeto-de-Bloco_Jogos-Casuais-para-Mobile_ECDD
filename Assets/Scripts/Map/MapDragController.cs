@@ -45,6 +45,33 @@ public class MapDragController : MonoBehaviour, IBeginDragHandler, IDragHandler,
         }
     }
 
+    // ---------------- FOCO EM UM ALVO (NOVO) ----------------
+
+    /// <summary>
+    /// Move o mapa para que o alvo (ex: o pino do personagem) fique no centro
+    /// da área visível. Respeita os limites e a escala atual do mapa.
+    /// </summary>
+    public void FocusOn(RectTransform target, bool instant = true)
+    {
+        if (target == null || mapRect == null || viewportRect == null) return;
+
+        Canvas.ForceUpdateCanvases();
+        CalculateBounds();
+
+        // Posição do alvo no espaço local do viewport (já considera escala e posição atuais do mapa)
+        Vector3 targetInViewport = viewportRect.InverseTransformPoint(target.position);
+
+        // Quanto o mapa precisa andar para o alvo ir ao centro do viewport
+        Vector2 offset = new Vector2(-targetInViewport.x, -targetInViewport.y);
+
+        Vector3 newPos = mapRect.localPosition + (Vector3)offset;
+        newPos.x = Mathf.Clamp(newPos.x, minPos.x, maxPos.x);
+        newPos.y = Mathf.Clamp(newPos.y, minPos.y, maxPos.y);
+
+        isSnapping = false;
+        mapRect.localPosition = newPos;
+    }
+
     // ---------------- DRAG ----------------
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -212,61 +239,16 @@ public class MapDragController : MonoBehaviour, IBeginDragHandler, IDragHandler,
 
     void CalculateBounds()
     {
-        if (mapRect == null || viewportRect == null)
-            return;
+        float mapWidth = mapRect.rect.width * mapRect.localScale.x;
+        float mapHeight = mapRect.rect.height * mapRect.localScale.y;
 
-        RectTransform parent = mapRect.parent as RectTransform;
-        if (parent == null)
-            return;
+        float viewWidth = viewportRect.rect.width;
+        float viewHeight = viewportRect.rect.height;
 
-        GetRectBoundsInParent(mapRect, parent, out Vector2 mapCenter, out Vector2 mapHalfSize);
-        GetRectBoundsInParent(viewportRect, parent, out Vector2 viewportCenter, out Vector2 viewportHalfSize);
+        float xLimit = Mathf.Max(0, (mapWidth - viewWidth) / 2f);
+        float yLimit = Mathf.Max(0, (mapHeight - viewHeight) / 2f);
 
-        // Os limites são baseados no centro visível do mapa e do viewport.
-        Vector2 mapPivot = parent.InverseTransformPoint(mapRect.position);
-        Vector2 mapCenterOffsetFromPivot = mapCenter - mapPivot;
-        Vector2 limit = Vector2.Max(Vector2.zero, mapHalfSize - viewportHalfSize);
-
-        minPos = viewportCenter - mapCenterOffsetFromPivot - limit;
-        maxPos = viewportCenter - mapCenterOffsetFromPivot + limit;
-    }
-
-    private void GetRectBoundsInParent(
-        RectTransform rect,
-        RectTransform parent,
-        out Vector2 center,
-        out Vector2 halfSize)
-    {
-        Vector3[] corners = new Vector3[4];
-        rect.GetWorldCorners(corners);
-
-        Vector3 bottomLeft = parent.InverseTransformPoint(corners[0]);
-        Vector3 topRight = parent.InverseTransformPoint(corners[2]);
-
-        center = (bottomLeft + topRight) * 0.5f;
-        halfSize = new Vector2(
-            Mathf.Abs(topRight.x - bottomLeft.x) * 0.5f,
-            Mathf.Abs(topRight.y - bottomLeft.y) * 0.5f
-        );
-    }
-
-    public void CenterOnTarget(RectTransform target)
-    {
-        if (target == null || mapRect == null || viewportRect == null)
-            return;
-
-        isSnapping = false;
-
-        Vector3 viewportCenter = viewportRect.TransformPoint(viewportRect.rect.center);
-        Vector3 targetCenter = target.TransformPoint(target.rect.center);
-
-        mapRect.position += viewportCenter - targetCenter;
-
-        CalculateBounds();
-
-        Vector3 position = mapRect.localPosition;
-        position.x = Mathf.Clamp(position.x, minPos.x, maxPos.x);
-        position.y = Mathf.Clamp(position.y, minPos.y, maxPos.y);
-        mapRect.localPosition = position;
+        minPos = new Vector2(-xLimit, -yLimit);
+        maxPos = new Vector2(xLimit, yLimit);
     }
 }

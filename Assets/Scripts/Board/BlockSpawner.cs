@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 using BlockeonsDratris.Data;
 using BlockeonsDratris.Blocks;
+using BlockeonsDratris.Core;
 
 namespace BlockeonsDratris.Board
 {
@@ -16,23 +18,30 @@ namespace BlockeonsDratris.Board
         public SOHeroData heroData;
         public GameModeType currentGameMode;
 
-        private SOGameModeConfig activeModeConfig;
+        [Header("Catálogo de itens (os mesmos SOShopItem da loja)")]
+        [Tooltip("Arraste os 4 itens. Usado para achar as armas equipadas.")]
+        public List<SOShopItem> shopCatalog;
 
+        private SOGameModeConfig activeModeConfig;
         private bool spawnBoostActive = false;
 
-        /// <summary>
-        /// Liga/desliga o bônus de spawn da habilidade Target Shot.
-        /// Chamado pelo BattleManager ao ativar e ao encerrar a habilidade.
-        /// </summary>
         public void SetSpawnBoost(bool active)
         {
             spawnBoostActive = active;
         }
 
         /// <summary>
-        /// Converte um bloco ofensivo existente para o tipo favorecido do Target Shot (troca tipo + sprite).
-        /// Retorna true se houve conversão.
+        /// Devolve o sprite do bloco ofensivo: o da arma equipada (se houver) ou o padrão.
         /// </summary>
+        public Sprite GetOffensiveSprite(OffensiveBlockType type)
+        {
+            SOShopItem weapon = InventorySystem.GetEquippedWeapon(type, shopCatalog);
+            if (weapon != null && weapon.blockSprite != null)
+                return weapon.blockSprite;
+
+            return spawnConfig.GetSpriteFor(type);
+        }
+
         public bool ConvertToBoostType(OffensiveBlock block)
         {
             if (block == null || heroData == null) return false;
@@ -41,22 +50,20 @@ namespace BlockeonsDratris.Board
             if (block.offensiveType == target) return false;
 
             block.offensiveType = target;
-            ApplySprite(block.gameObject, spawnConfig.GetSpriteFor(target));
+            ApplySprite(block.gameObject, GetOffensiveSprite(target));
             return true;
         }
-
 
         public void Initialize(SOSpawnWeightConfig config, SOHeroData hero, GameModeType mode)
         {
             spawnConfig = config;
             heroData = hero;
             currentGameMode = mode;
-            activeModeConfig = spawnConfig.GetConfigForMode(mode); // só aqui é setado
+            activeModeConfig = spawnConfig.GetConfigForMode(mode);
         }
 
         public GameObject SpawnRandomBlock(Transform parent)
         {
-            // Sorteio 1: Raro vs Comum
             float roll1 = Random.Range(0f, 100f);
 
             if (activeModeConfig == null)
@@ -66,14 +73,9 @@ namespace BlockeonsDratris.Board
             }
 
             if (roll1 <= spawnConfig.rareChance)
-            {
                 return SpawnRareBlock(parent);
-            }
             else
-            {
                 return SpawnCommonBlock(parent);
-            }
-
         }
 
         private GameObject SpawnRareBlock(Transform parent)
@@ -82,17 +84,11 @@ namespace BlockeonsDratris.Board
             SupportBlockType chosenType;
 
             if (roll2 <= spawnConfig.healChance)
-            {
                 chosenType = SupportBlockType.Cura;
-            }
             else if (roll2 <= spawnConfig.healChance + spawnConfig.goldChance)
-            {
                 chosenType = SupportBlockType.Ouro;
-            }
             else
-            {
                 chosenType = SupportBlockType.Cristal;
-            }
 
             GameObject obj = Instantiate(supportBlockPrefab, parent);
             SupportBlock support = obj.GetComponent<SupportBlock>();
@@ -124,15 +120,10 @@ namespace BlockeonsDratris.Board
             GameObject obj = Instantiate(offensiveBlockPrefab, parent);
             OffensiveBlock offensive = obj.GetComponent<OffensiveBlock>();
             offensive.offensiveType = chosenType;
-            ApplySprite(obj, spawnConfig.GetSpriteFor(chosenType));
+            ApplySprite(obj, GetOffensiveSprite(chosenType)); // arma equipada ou sprite padrão
             return obj;
         }
 
-        /// <summary>
-        /// Sorteia o tipo ofensivo usando os pesos do modo (forte/neutro/fraco).
-        /// Com Target Shot ativo, o peso do bloco favorecido é multiplicado por (1 + spawnBoostPercent)
-        /// e os três pesos são renormalizados (a soma total continua sendo respeitada no sorteio).
-        /// </summary>
         private OffensiveBlockType RollOffensiveType()
         {
             float wStrong = activeModeConfig.strongWeight;
@@ -162,13 +153,9 @@ namespace BlockeonsDratris.Board
 
             SpriteRenderer renderer = obj.GetComponent<SpriteRenderer>();
             if (renderer != null)
-            {
                 renderer.sprite = sprite;
-            }
             else
-            {
                 Debug.Log($"BlockSpawner: SpriteRenderer não encontrado em {obj.name}.");
-            }
         }
     }
 }

@@ -9,7 +9,7 @@ namespace BlockeonsDratris.UI
     {
         [Header("Referências UI")]
         public TMP_Text chainText;       // Ex.: "Chain x3"
-        public TMP_Text stepResultText;  // Ex.: "-120 HP" ou "+40 Cura"
+        public TMP_Text stepResultText;  // Ex.: "-120 HP" ou "+40 Heal"
         public CanvasGroup stepResultGroup;
 
         [Header("Timing")]
@@ -44,19 +44,19 @@ namespace BlockeonsDratris.UI
                 parts.Add($"-{Mathf.RoundToInt(result.totalDamageToEnemy)} HP");
 
             if (result.totalHealToHero > 0)
-                parts.Add($"+{Mathf.RoundToInt(result.totalHealToHero)} Cura");
+                parts.Add($"+{Mathf.RoundToInt(result.totalHealToHero)} Heal");
 
             if (result.goldGained > 0)
-                parts.Add($"+{result.goldGained} Ouro");
+                parts.Add($"+{result.goldGained} Gold");
 
             if (result.crystalsGained > 0)
-                parts.Add($"+{result.crystalsGained} Cristais");
+                parts.Add($"+{result.crystalsGained} Crystals");
 
             if (result.energyGained > 0)
-                parts.Add($"+{result.energyGained} Energia");
+                parts.Add($"+{result.energyGained} Energy");
 
             if (result.shieldGained > 0)
-                parts.Add($"+{result.shieldGained} Escudo");
+                parts.Add($"+{result.shieldGained} Shield");
 
             return parts.Count > 0 ? string.Join("  ", parts) : string.Empty;
         }
@@ -65,7 +65,7 @@ namespace BlockeonsDratris.UI
         {
             if (stepResultText != null)
             {
-                stepResultText.text = $"-{damage} HP (Especial!)";
+                stepResultText.text = $"-{damage} HP (Special!)";
 
                 if (fadeRoutine != null) StopCoroutine(fadeRoutine);
                 fadeRoutine = StartCoroutine(FadeInOut());

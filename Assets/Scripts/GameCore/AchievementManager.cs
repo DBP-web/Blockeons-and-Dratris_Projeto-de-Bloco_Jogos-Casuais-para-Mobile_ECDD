@@ -123,6 +123,7 @@ namespace BlockeonsDratris.Core
             SaveSystem.Data.unlockedAchievementIds.Add(ach.id);
             SaveSystem.Save();
             OnAchievementUnlocked?.Invoke(ach);
+            OnRewardsChanged?.Invoke();
         }
 
         public bool IsUnlocked(string id)
@@ -140,7 +141,28 @@ namespace BlockeonsDratris.Core
             wallet.AddCrystals(ach.crystalReward);
             SaveSystem.Data.unlockedAchievementIds.Add(claimedKey);
             SaveSystem.Save();
+            OnRewardsChanged?.Invoke();
             return true;
         }
+
+        public bool IsClaimed(string id)
+        {
+            return SaveSystem.Data.unlockedAchievementIds.Contains(id + "_claimed");
+        }
+
+        /// <summary>True se existe alguma conquista desbloqueada com recompensa ainda não coletada.</summary>
+        public bool HasPendingReward()
+        {
+            foreach (var ach in allAchievements)
+            {
+                if (ach == null) continue;
+                if (IsUnlocked(ach.id) && !IsClaimed(ach.id))
+                    return true;
+            }
+            return false;
+        }
+
+        public event System.Action OnRewardsChanged;
+
     }
 }

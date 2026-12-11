@@ -113,6 +113,14 @@ namespace BlockeonsDratris.UI
         {
             if (settingsPanel == null) return;
 
+            if (mode == PanelMode.Map)
+            {
+                // Se outra janela do mapa estiver aberta, ignora o clique
+                if (!MapWindowManager.TryOpen(settingsPanel)) return;
+                RefreshLabels();
+                return;
+            }
+
             if (mode == PanelMode.Battle)
             {
                 RefreshMission();
@@ -125,7 +133,13 @@ namespace BlockeonsDratris.UI
 
         public void Close()
         {
-            if (settingsPanel != null) settingsPanel.SetActive(false);
+            if (settingsPanel == null) return;
+
+            if (mode == PanelMode.Map)
+                MapWindowManager.Close(settingsPanel);
+            else
+                settingsPanel.SetActive(false);
+
             if (mode == PanelMode.Battle) GamePause.Set(false);
         }
 

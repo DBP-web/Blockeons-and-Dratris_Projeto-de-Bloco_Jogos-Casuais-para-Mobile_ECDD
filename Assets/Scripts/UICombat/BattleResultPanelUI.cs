@@ -30,13 +30,17 @@ namespace BlockeonsDratris.UI
         [Header("Tutorial não concluído")]
         public GameObject tutorialFailedRoot;       // objeto do texto (desativado por padrão)
         public TextMeshProUGUI tutorialFailedText;
-        [TextArea]
-        public string tutorialFailedMessage =
-            "You won, but didn't complete the mission. Try again to earn stars and advance!";
+        [TextArea] public string tutorialFailedMessage = "You won, but didn't complete the mission. Try again to earn stars and advance!";
+        
+        [Header("Ads")]
+        [Tooltip("Índice (0-based) da primeira fase com anúncio intersticial. Fase 6 = índice 5.")]
+        [SerializeField] private int firstStageIndexWithInterstitial = 5;
+        private bool lastWasTutorial = false;
 
         [Header("High Score")]
         public TMPro.TextMeshProUGUI highScoreText; // Obs: ainda falta fazer isso no jogo, testar depois.
         public GameObject newRecordLabel;           // Obs: ainda falta fazer isso no jogo, testar depois.
+        private int previousHighScore;
 
         [Header("Botões")]
         public Button retryButton;
@@ -56,6 +60,8 @@ namespace BlockeonsDratris.UI
         void Awake()
         {
             HideAll();
+
+            previousHighScore = SaveSystem.Data.highScore;
 
             if (retryButton != null)
             {
@@ -109,18 +115,18 @@ namespace BlockeonsDratris.UI
             // Comparação com o recorde salvo (OBS: falta fazer essa parte no jogo, testar depois,
             // mas o jogo nao tem pontos, ver depois se é necessario ou não).
 
-            /* int previousHighScore = BlockeonsDratris.Core.SaveSystem.Data.highScore;
+            // Recorde de ouro: compara com o valor guardado ANTES da vitória
             bool isNewRecord = goldGained > previousHighScore;
- 
+
             if (highScoreText != null)
-            {
-                highScoreText.text = $"Recorde: {Mathf.Max(previousHighScore, goldGained)}";
-            }
+                highScoreText.text = $"High Score";
+
             if (newRecordLabel != null)
-            {
                 newRecordLabel.SetActive(isNewRecord);
-            }
-            */
+
+            // Prepara o próximo Retry: o recorde salvo agora é a nova referência
+            if (isNewRecord)
+                previousHighScore = goldGained;
         }
 
         public void ShowDefeat() // mostra so o painel de derrota mesmo e o botão pra tentar novamente "retry".
@@ -148,6 +154,7 @@ namespace BlockeonsDratris.UI
             }
 
             continueActsAsRetry = result.tutorialFailed;
+            lastWasTutorial = result.wasTutorial;
 
             if (tutorialFailedRoot != null)
                 tutorialFailedRoot.SetActive(result.tutorialFailed);
@@ -170,6 +177,10 @@ namespace BlockeonsDratris.UI
             {
                 tutorialFailedRoot.SetActive(false);
             }
+            if (newRecordLabel != null)
+            {
+                newRecordLabel.SetActive(false);
+            }
         }
 
 
@@ -180,7 +191,6 @@ namespace BlockeonsDratris.UI
 
         private void OnRetryClicked()
         {
-
             var core = gameCore != null ? gameCore : GameCore.Instance;
 
             if (core == null)
@@ -189,23 +199,10 @@ namespace BlockeonsDratris.UI
                 return;
             }
 
-            void Reiniciar()
-            {
-                Debug.Log("[Retry] Chamando RestartBattle.", core);
-                core.RestartBattle();
-            }
-
             HideAll();
 
-            var ads = AdsManager.Instance;
-            if (ads == null)
-            {
-                Reiniciar();
-                return;
-            }
-
-            ads.MostrarIntersticial(Reiniciar);
-
+            Debug.Log("[Retry] Chamando RestartBattle.", core);
+            core.RestartBattle(); // sem anúncio aqui, apenas quando ganha.
         }
 
         private void OnContinueClicked()
@@ -222,12 +219,20 @@ namespace BlockeonsDratris.UI
             // para a tela do ADS. Se o jogador nao quiser ver o video, segue a linha de comando abaixo (volta pro mapa), mas se o jogador quiser
             // ver o video ele pode ser direcionado pra onde vai ter o video e depois ganhar uma recompensa. 
 
-            // OBS: pra game play não ficar com muitas interrupções de anuncio, isso poderia ocorrer a cada 3 batalhas (com ou sem derrota).
-            // Recompena: pode ser cristais, pois saom mais dificeis de conseguir no jogo. 
-            AdsManager.Instance.MostrarIntersticial(() =>
+            var core = gameCore != null ? gameCore : GameCore.Instance;
+            int stageIndex = core != null ? core.currentStageIndex : 0;
+
+            // Sem anúncio: tutorial (fases 1 a 5) ou fase antes da 6ª
+            bool showAd = !lastWasTutorial && stageIndex >= firstStageIndexWithInterstitial;
+
+            var ads = AdsManager.Instance;
+            if (!showAd || ads == null)
             {
                 SceneManager.LoadScene(mapSceneName);
-            });
+                return;
+            }
+
+            ads.MostrarIntersticial(() => SceneManager.LoadScene(mapSceneName));
 
         }
     }

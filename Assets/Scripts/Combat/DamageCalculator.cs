@@ -3,6 +3,7 @@ using UnityEngine;
 using BlockeonsDratris.Data;
 using BlockeonsDratris.Blocks;
 using BlockeonsDratris.Board;
+using BlockeonsDratris.Core;
 
 namespace BlockeonsDratris.Combat
 {
@@ -23,6 +24,10 @@ namespace BlockeonsDratris.Combat
         [Header("Configuração de Energia")]
         [Tooltip("Energia gerada por bloco em um grupo de match (qualquer tipo)")]
         public int energyPerBlock = 1;
+
+        [Header("Armas (catálogo da loja)")]
+        [Tooltip("Os mesmos SOShopItem da loja. Usado para achar a arma equipada.")]
+        public List<SOShopItem> shopCatalog;
 
         public CombatResult CalculateStep(List<MatchGroup> matches, int chainIndex)
         {
@@ -48,7 +53,17 @@ namespace BlockeonsDratris.Combat
                             float affinityMult = DamageTables.GetAffinityMultiplier(offensive.offensiveType, heroData);
                             float baseDamage = heroData.baseDamage * group.Size;
                             float finalDamage = baseDamage * affinityMult * sizeMult * chainMult;
+
+                            // Arma equipada: multiplica o dano final (ex: x3), sem alterar afinidade
+                            SOShopItem weapon = InventorySystem.GetEquippedWeapon(offensive.offensiveType, shopCatalog);
+                            float weaponMult = weapon != null ? weapon.damageMultiplier : 1f;
+                            finalDamage *= weaponMult;
+
                             result.totalDamageToEnemy += finalDamage;
+
+                            Debug.Log($"[Damage] {offensive.offensiveType} x{group.Size} | base {baseDamage} | " +
+                                      $"afinidade {affinityMult} | tamanho {sizeMult} | chain {chainMult} | " +
+                                      $"arma x{weaponMult} = {finalDamage}");
                             break;
                         }
 
@@ -61,8 +76,6 @@ namespace BlockeonsDratris.Combat
                     case ShieldBlock defence:
                         {
                             ApplyShieldEffect(defence, group.Size, sizeMult, chainMult, ref result);
-                            // Bloco de escudo não gera dano nem cura no protótipo atual.
-                            // Reservado para futura mecânica de defesa/mitigação.
                             break;
                         }
                 }
@@ -85,17 +98,18 @@ namespace BlockeonsDratris.Combat
                     break;
 
                 case SupportBlockType.Cristal:
-                    result.crystalsGained += Mathf.RoundToInt(groupSize * 1 * sizeMult);
+                    result.crystalsGained += Mathf.RoundToInt(groupSize * 5 * sizeMult);
                     break;
             }
         }
+
         private void ApplyShieldEffect(ShieldBlock shield, int groupSize, float sizeMult, float chainMult, ref CombatResult result)
         {
             switch (shield.shieldBlocktype)
-            { 
+            {
                 case ShieldBlockType.Shield:
-                result.shieldGained += Mathf.RoundToInt(groupSize * DamageTables.ShieldPerBlock * sizeMult * sizeMult);
-                break; 
+                    result.shieldGained += Mathf.RoundToInt(groupSize * DamageTables.ShieldPerBlock * sizeMult * sizeMult);
+                    break;
             }
         }
     }

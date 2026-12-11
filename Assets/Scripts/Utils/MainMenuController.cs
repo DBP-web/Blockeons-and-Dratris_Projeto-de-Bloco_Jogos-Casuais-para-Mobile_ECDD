@@ -24,7 +24,7 @@ namespace BlockeonsDratris.Core
                 playerWallet.LoadFromSave();
 
             if (highScoreText != null)
-                highScoreText.text = $"Recorde: {save.highScore}";
+                highScoreText.text = $"{save.highScore}";
         }
         public void OnStartGameClicked()
         {

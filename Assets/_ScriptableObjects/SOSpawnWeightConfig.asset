@@ -24,16 +24,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c15e28b3e5703fc44892718ceb21b343, type: 2}
   offensiveVisuals:
   - type: 0
-    sprite: {fileID: -6845612757763280173, guid: da77cc171f35d16409f3455b5dd0f41a, type: 3}
+    sprite: {fileID: 5442215704110347468, guid: 97fb9bd645b8e96489b891e8cad770a1, type: 3}
   - type: 1
-    sprite: {fileID: 3447607689186729437, guid: f3b14b71bf55cd943a2815cdf207b1a8, type: 3}
+    sprite: {fileID: 7635077066213854400, guid: 32510de9e09103243bc5b768c3fbdc47, type: 3}
   - type: 2
-    sprite: {fileID: -3428899906344112765, guid: 830d7633dab0b8349953d373d11663d8, type: 3}
+    sprite: {fileID: -1678936855170640544, guid: e3f6d9e6edb4ef94d8c074724c0e627e, type: 3}
   supportVisuals:
   - type: 0
-    sprite: {fileID: 1428147250990949246, guid: 0a33f736496477443b7dabce2b2c762a, type: 3}
+    sprite: {fileID: -1777584418214228002, guid: 905aa20069035e540bd15c1dd6e5a9f8, type: 3}
   - type: 1
-    sprite: {fileID: 7409575250604743305, guid: 41c1cbd86d9d2154db7bd01821d27550, type: 3}
+    sprite: {fileID: -692661733840885396, guid: 3e34d28277d40da4ea686e798d7c5f6c, type: 3}
   - type: 2
-    sprite: {fileID: -3353504298615677395, guid: 65e084f1ec2a1c04f86b420d5a05baf5, type: 3}
-  shieldSprite: {fileID: 2304150758300130906, guid: bb59139bc3c5d7a4fabe2c8cc146109a, type: 3}
+    sprite: {fileID: -3835969575992073170, guid: eff3ce5c2553dad40b64e9d75fb8ec07, type: 3}
+  shieldSprite: {fileID: -269896658582913419, guid: c439143d915fd974d8aa172d8f4c0995, type: 3}

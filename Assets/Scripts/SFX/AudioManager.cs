@@ -14,7 +14,11 @@ namespace BlockeonsDratris.Audio
 
         [Header("Trilhas")]
         [SerializeField] private AudioClip menuBGM;
+        [SerializeField] private AudioClip exploreBGM;
         [SerializeField] private AudioClip battleBGM;
+
+        [Header("UI")]
+        [SerializeField] private AudioClip buttonClick;
 
         public bool MusicEnabled { get; private set; } = true;
         public bool SfxEnabled { get; private set; } = true;
@@ -32,12 +36,9 @@ namespace BlockeonsDratris.Audio
 
             EnsureSources();
 
-            MusicEnabled = true;
-            SfxEnabled = true;
-
-            SaveSystem.Data.musicEnabled = true;
-            SaveSystem.Data.sfxEnabled = true;
-            SaveSystem.Save();
+            // Lê o que o jogador escolheu (antes era forçado para ON a cada abertura)
+            MusicEnabled = SaveSystem.Data.musicEnabled;
+            SfxEnabled = SaveSystem.Data.sfxEnabled;
 
             ApplyMusicVolume();
             ApplySfxVolume();
@@ -67,12 +68,22 @@ namespace BlockeonsDratris.Audio
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name == "Battle_Scene")
-                PlayMusic(battleBGM);
-            else
-                PlayMusic(menuBGM);
+            switch (scene.name)
+            {
+                case "Battle_Scene":
+                    PlayMusic(battleBGM);
+                    break;
 
-            // Reaplica o estado salvo em toda troca de cena
+                case "CharacterSelect_Scene":
+                case "Map_Scene":
+                    PlayMusic(exploreBGM != null ? exploreBGM : menuBGM);
+                    break;
+
+                default: // Tittle_Screen e qualquer outra
+                    PlayMusic(menuBGM);
+                    break;
+            }
+
             ApplyMusicVolume();
             ApplySfxVolume();
         }
@@ -87,11 +98,20 @@ namespace BlockeonsDratris.Audio
             musicSource.Play();
         }
 
-        public void PlaySfx(AudioClip clip)
+        public void PlaySfx(AudioClip clip, float volume = 1f)
         {
             if (!SfxEnabled || clip == null || sfxSource == null) return;
-            sfxSource.PlayOneShot(clip);
+            sfxSource.PlayOneShot(clip, volume);
         }
+
+        /// <summary>Toca vários sons ao mesmo tempo (ex.: grito + golpe + rugido).</summary>
+        public void PlaySfxMany(params AudioClip[] clips)
+        {
+            if (clips == null) return;
+            foreach (var c in clips) PlaySfx(c);
+        }
+
+        public void PlayClick() => PlaySfx(buttonClick);
 
         public void SetMusicEnabled(bool enabled)
         {
