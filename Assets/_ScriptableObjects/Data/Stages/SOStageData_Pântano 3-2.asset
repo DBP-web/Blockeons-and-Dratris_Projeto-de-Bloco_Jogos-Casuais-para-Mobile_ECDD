@@ -16,5 +16,12 @@ MonoBehaviour:
   stageIndex: 11
   enemyData: {fileID: 11400000, guid: 2dd92e0936ed0c843b2fc3f40c9fae4a, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 12 - Great Orcs, special powers!\r\n\r\nHaving trouble
+    facing the Orcs? Try new heroes! Each one possesses a unique special power; getting
+    to know them might be just what you need to move forward.\r\n\nRock, the Orc
+    chieftain, has learned that Booru was defeated\u2014and he won\u2019t let you
+    advance through the swamps."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

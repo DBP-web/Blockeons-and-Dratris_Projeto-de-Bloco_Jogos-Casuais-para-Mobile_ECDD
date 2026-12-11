@@ -16,5 +16,13 @@ MonoBehaviour:
   stageIndex: 6
   enemyData: {fileID: 11400000, guid: 219e11dfe041f2d418b8eb77cec8a104, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 7 \u2013 Crystals and Blockeons\n\r\nDid you know
+    that Blockeon weapons can be acquired in the shop? Rumor has it they can triple
+    your power! But only true heroes can wield them. Collect Crystals to purchase
+    them and defeat even stronger bosses in the future. Booru already knows you\u2019re
+    here, and his army is planning to attack the village! Move forward and defeat
+    his goblin warriors!"
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

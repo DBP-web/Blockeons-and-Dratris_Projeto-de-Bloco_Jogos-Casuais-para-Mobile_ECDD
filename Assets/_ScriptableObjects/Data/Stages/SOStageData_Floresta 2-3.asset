@@ -16,5 +16,13 @@ MonoBehaviour:
   stageIndex: 7
   enemyData: {fileID: 11400000, guid: 31fc7345308037f46bada9e15d814fe6, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 8 \u2013 Achievements\n\r\nCollecting crystals is
+    difficult... as you\u2019ve likely already noticed. But by completing achievements,
+    you can earn plenty of crystals! Don\u2019t forget to check the \"Achievements\"
+    tab under \"Settings\" on the main screen. The goblins of Booru are already aware
+    of your power, and Booru himself is furious! Keep pushing forward through the
+    forest toward the edge of the swamp to confront him."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

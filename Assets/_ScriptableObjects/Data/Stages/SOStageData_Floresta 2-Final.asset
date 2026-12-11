@@ -16,5 +16,11 @@ MonoBehaviour:
   stageIndex: 9
   enemyData: {fileID: 11400000, guid: 11ac667ebd893d74680307d30af36e24, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 10 \u2013 The Fury of Booru!\r\n\r\nBooru, the goblin
+    chief, prepares to face you. His blows are in a different league compared to
+    those of the other goblins, be careful.\r\n\n\"I\u2019m going to annihilate you
+    and steal all your gold!\" \u2013 Booru, the goblin Chief."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

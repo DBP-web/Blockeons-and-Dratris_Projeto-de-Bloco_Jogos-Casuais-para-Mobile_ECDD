@@ -16,5 +16,13 @@ MonoBehaviour:
   stageIndex: 8
   enemyData: {fileID: 11400000, guid: 7e10d3f1f68c0df46b886da98794223c, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 9 \u2013 A golden tip... and a crystal one, too.\r\n\r\nA
+    wise hero knows how to strike a balance between attacking and defending. While
+    you can finish battles more quickly by using powerful, offensive \"Blockeons,\"
+    you might end up leaving gold and crystals behind. Focusing on defense and healing
+    can prolong your battles, allowing you to collect more gold and crystals. Replay
+    earlier stages to gather resources."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

@@ -16,5 +16,16 @@ MonoBehaviour:
   stageIndex: 17
   enemyData: {fileID: 11400000, guid: 9bfc28da971279f46b3907eeb06355a9, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: 'Chapter 18 - The Flames of Dratris Never End
+
+    
+
+    Dratris
+    is the place where the Blockeon weapons were forged. Ancient warriors would prove
+    their strength by battling the mountain dragons. Only the most skilled heroes
+    could emerge alive, bearing their Blockeon weapons. Ozai senses a presence approaching
+    the depths of Dratris and is on the verge of awakening from his slumber.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

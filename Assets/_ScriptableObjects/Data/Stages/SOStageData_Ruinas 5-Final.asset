@@ -16,5 +16,20 @@ MonoBehaviour:
   stageIndex: 24
   enemyData: {fileID: 11400000, guid: 8d364ad1768eca84e9c1e276a0f38a1e, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: 'Chapter 25 - The Lich King, the Necromancer of Dratris
+
+    
+
+    Congratulations
+    on reaching the end of this journey! Defeat the Lich King using the power of
+    as many "Blockoens" weapon blocks as you can! Use your arrows, swords, and alchemical
+    concoctions to take down the oppressor of the realm of Dratris!
+
+    
+
+    "In
+    the end, your bones shall be mine!" - The Lich King, the Necromancer of Dratris.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

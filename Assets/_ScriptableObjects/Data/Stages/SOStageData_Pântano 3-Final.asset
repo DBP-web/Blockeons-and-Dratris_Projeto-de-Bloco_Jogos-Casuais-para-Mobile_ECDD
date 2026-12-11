@@ -16,5 +16,20 @@ MonoBehaviour:
   stageIndex: 14
   enemyData: {fileID: 11400000, guid: 8f08b778e873ef4499ee121868cb0a63, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: 'Chapter 15 - The Barricade of Rock, the Orc Chieftain!
+
+    
+
+    Rock
+    is waiting for you at his barricade, determined to stop you from advancing toward
+    the Mountain of Dratris! Beware, Rock possesses great strength and endurance;
+    it will be a battle as tough as rock itself!
+
+    
+
+    "No human weapon can
+    harm me." - Rock, the Orc Chieftain.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

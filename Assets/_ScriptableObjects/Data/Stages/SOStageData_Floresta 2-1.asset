@@ -16,5 +16,13 @@ MonoBehaviour:
   stageIndex: 5
   enemyData: {fileID: 11400000, guid: 26bdeaaac4c47974383392d233b3a623, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 6 \u2013 The Journey Begins\n\r\nThe village is safe,
+    thanks to you! Future battles will consume your stamina, so keep an eye on your
+    stamina bar; you can spend gold to purchase stamina potions at the shop. Move
+    forward and defeat the Goblins led by Booru! From now on, earn 3 stars by winning
+    the battle, collecting resources, and finishing with at least half of your HP
+    remaining.\r\n"
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

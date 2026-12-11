@@ -16,8 +16,12 @@ MonoBehaviour:
   stageIndex: 3
   enemyData: {fileID: 11400000, guid: b78c240335a9bda4f9ed50b4a3f36abf, type: 2}
   gameMode: 0
-  missionDescription: '"Resources are important for maintaining an army! Make a match
-    of gold or crystal Blockeons to earn 3 stars and advance."'
+  missionDescription: 'Chapter 4 - Gold and Crystal
+
+
+    The slimes are retreating,
+    but reinforcements are on the way! Long battles require tenacity! Recover your
+    HP 2 times using heart blocks and earn 3 stars to advance.'
   tutorialObjective: 4
   tutorialTargetValue: 1
   specialAbilityLocked: 1

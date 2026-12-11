@@ -16,9 +16,16 @@ MonoBehaviour:
   stageIndex: 0
   enemyData: {fileID: 11400000, guid: a1319596c6c1efa4a86363fdcf32c393, type: 2}
   gameMode: 0
-  missionDescription: Help the village defeat the Forest Slimes! Hurry! Strike your
-    enemies with the power of Blockeon weapons! Create combinations of 3 Blockeon
-    weapons that have a strong affinity with your hero's class!
+  missionDescription: 'Chapter 1 - Strong Matches
+
+
+    Welcome to the kingdom of
+    Dratris! Embark on a journey to defeat the Lich King!
+
+
+    Hurry! Attack the
+    invaders using the power of Blockeon weapons! Create combinations of 3 Blockeon
+    weapons that have a strong affinity with your hero''s class!'
   tutorialObjective: 1
   tutorialTargetValue: 3
   specialAbilityLocked: 1

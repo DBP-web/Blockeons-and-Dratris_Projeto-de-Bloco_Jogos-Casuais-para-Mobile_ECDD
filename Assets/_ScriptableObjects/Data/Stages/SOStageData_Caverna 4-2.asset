@@ -16,5 +16,15 @@ MonoBehaviour:
   stageIndex: 16
   enemyData: {fileID: 11400000, guid: 6c9ad65f435d51347bb1c307d1f6fe64, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: 'Chapter 17 - Fast as a Lizardman
+
+    
+
+    The lizardfolk
+    of the Dratris Mountains are small beasts, yet they possess great dexterity and
+    endurance. Their attack turns are very brief; protect yourself as best you can
+    and keep upgrading your "blockeon" weapons.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

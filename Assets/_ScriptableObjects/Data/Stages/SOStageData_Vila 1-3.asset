@@ -16,9 +16,12 @@ MonoBehaviour:
   stageIndex: 2
   enemyData: {fileID: 11400000, guid: ae9e5962a8a0df24a80dcbf14cc59f3f, type: 2}
   gameMode: 0
-  missionDescription: The slimes are retreating, but reinforcements are on the way!
-    Long battles require tenacity! Recover your HP 2 times using heart blocks and
-    earn 3 stars to advance.
+  missionDescription: 'Chapter 3 - Heal Matches
+
+
+    The slimes are retreating,
+    but reinforcements are on the way! Long battles require tenacity! Recover your
+    HP 2 times using heart blocks and earn 3 stars to advance.'
   tutorialObjective: 3
   tutorialTargetValue: 2
   specialAbilityLocked: 1

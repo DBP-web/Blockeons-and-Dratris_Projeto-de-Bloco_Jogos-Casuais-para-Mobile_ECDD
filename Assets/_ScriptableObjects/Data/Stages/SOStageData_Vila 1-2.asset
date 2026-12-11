@@ -16,9 +16,13 @@ MonoBehaviour:
   stageIndex: 1
   enemyData: {fileID: 11400000, guid: fd9d54791d11e3048b180b6a27467123, type: 2}
   gameMode: 0
-  missionDescription: Monsters attack in turns! Their attacks break your shield,
-    but the damage is reduced. Create combinations of shield Blockeons to boost your
-    defense. Increase it by 6 points to earn 3 stars and keep moving forward.
+  missionDescription: 'Chapter 2 - Shield Points
+
+
+    Monsters attack in turns!
+    Their attacks break your shield, but the damage is reduced. Create combinations
+    of shield Blockeons to boost your defense. Increase it by 6 points to earn 3
+    stars and keep moving forward.'
   tutorialObjective: 2
   tutorialTargetValue: 6
   specialAbilityLocked: 1

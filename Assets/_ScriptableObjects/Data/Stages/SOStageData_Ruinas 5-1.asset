@@ -16,5 +16,12 @@ MonoBehaviour:
   stageIndex: 20
   enemyData: {fileID: 11400000, guid: 4b670718773367f43bf604f4cd930874, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: "Chapter 21 - The Desolate Ruins\r\n\r\nIncredible! You have
+    managed to defeat Ozai and are now worthy of wielding the Blockeon weapons! With
+    Ozai\u2019s blessing, defeat the Lich King in his castle at the end of the Ancient
+    Ruins! His army of skeletons is fast and lethal\u2014stay protected and upgrade
+    your equipment to face your final battle."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

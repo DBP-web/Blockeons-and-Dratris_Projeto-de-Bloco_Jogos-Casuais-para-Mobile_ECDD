@@ -16,5 +16,21 @@ MonoBehaviour:
   stageIndex: 19
   enemyData: {fileID: 11400000, guid: ab058fc189c36ad43a802f7d50f2407d, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: 'Chapter 20 - Ozai, the Legendary Beast of Dratris
+
+    
+
+    Ozai
+    stands in his chamber, poised to attack, blocking the path from the mountain
+    of Dratris toward the ancient ruins. His strength is relentless; prepare for
+    battle! Wield the full power of your Blockeon weapons to defeat him!
+
+    
+
+    "Your
+    filthy hands are not worthy of wielding Blockeon weapons!" - Ozai, the legendary
+    beast of Dratris.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

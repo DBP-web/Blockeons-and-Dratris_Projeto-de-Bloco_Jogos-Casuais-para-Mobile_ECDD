@@ -16,5 +16,16 @@ MonoBehaviour:
   stageIndex: 22
   enemyData: {fileID: 11400000, guid: 7d1b4dcbef5b6a04096033fc2672baf6, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: 'Chapter 23 - The Ancient Ruins and Their Glorious Past
+
+
+    In
+    the past, the Lich King was one of the sages at the Dratris Academy. His teachings
+    proved instrumental in the development of "blockeon" weapons. Driven by a thirst
+    for power, his soul became corrupted, transforming him into the Lich King; the
+    sanctuary of Dratris was left a desolate wasteland, now known as the Ancient
+    Ruins of Dratris.'
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

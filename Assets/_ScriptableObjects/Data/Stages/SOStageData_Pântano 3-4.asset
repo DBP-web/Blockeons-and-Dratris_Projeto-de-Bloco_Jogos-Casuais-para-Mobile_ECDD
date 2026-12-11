@@ -16,5 +16,10 @@ MonoBehaviour:
   stageIndex: 13
   enemyData: {fileID: 11400000, guid: ab723b8c7bb510e4596acd338ac44334, type: 2}
   gameMode: 1
-  missionDescription: 
+  missionDescription: "Chapter 14 - Dry Land in Sight\r\n\r\nKeep moving forward!
+    The summit of Mount Dratris is near! More of Rock\u2019s minions are lying in
+    wait to block your path; defeat them to face Rock!"
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}

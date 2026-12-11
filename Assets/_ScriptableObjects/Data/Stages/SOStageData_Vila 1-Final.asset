@@ -16,9 +16,11 @@ MonoBehaviour:
   stageIndex: 4
   enemyData: {fileID: 11400000, guid: 81f2e31ecc61ea645813fbfa5ae98cbf, type: 2}
   gameMode: 1
-  missionDescription: Defeat the Slime boss! Match 50 blocks until your energy bar
-    (SP) is full, then defeat the boss using your special power. Earn 3 stars and
-    advance to the Forest.
+  missionDescription: "Chapter 5 - Special Power\r\n\r\nYou\u2019ve reached the end
+    of your hero training! Now, learn how to use your special power! Create combinations
+    and clear 50 blocks to fill your special power gauge, then use your special power
+    to defeat the Slime Boss!\r\n\r\n\"Bleearrggh....Bobblearg barg....\" - Slime
+    Boss"
   tutorialObjective: 5
   tutorialTargetValue: 0
   specialAbilityLocked: 0

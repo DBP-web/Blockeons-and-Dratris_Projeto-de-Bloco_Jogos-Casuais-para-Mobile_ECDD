@@ -16,5 +16,12 @@ MonoBehaviour:
   stageIndex: 15
   enemyData: {fileID: 11400000, guid: 7de084d8088cfd840882f83ddef7e3d9, type: 2}
   gameMode: 2
-  missionDescription: 
+  missionDescription: "Chapter 16 - Dratris, Ozai\u2019s Mountain!\r\n\r\nCongratulations!
+    Rock has been crushed, and you set off for the mountain of Dratris.\r\n\r\nMount
+    Dratris is home to the lizardfolk, who are commanded by the dragon Ozai, the
+    legendary beast of Dratris. Magic may prove useful in battling these ancient
+    creatures."
+  tutorialObjective: 0
+  tutorialTargetValue: 0
+  specialAbilityLocked: 0
   mapPosition: {x: 0, y: 0}
