@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: Lizard Man
   portrait: {fileID: 3746198126377540814, guid: e5b02d19a5c0e4f46858a99f5e355d58, type: 3}
   maxHP: 3600
-  counterAttackDamage: 25
-  movesPerCounterAttack: 3
+  counterAttackDamage: 30
+  movesPerCounterAttack: 2

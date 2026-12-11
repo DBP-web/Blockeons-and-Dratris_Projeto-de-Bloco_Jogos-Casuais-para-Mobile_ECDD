@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: Slime Soldier
   portrait: {fileID: 1087485519389557023, guid: 643915f4d7b4aaa46b8b01a2f1863bf1, type: 3}
   maxHP: 1250
-  counterAttackDamage: 20
+  counterAttackDamage: 25
   movesPerCounterAttack: 3

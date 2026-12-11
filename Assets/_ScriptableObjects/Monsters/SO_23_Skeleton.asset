@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: Forest Slime
   portrait: {fileID: 8499037155040732972, guid: d4dd95aa365527c4f821b58989602059, type: 3}
   maxHP: 4200
-  counterAttackDamage: 5
-  movesPerCounterAttack: 1
+  counterAttackDamage: 32
+  movesPerCounterAttack: 2

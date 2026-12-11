@@ -15,5 +15,5 @@ MonoBehaviour:
   enemyName: Forest Goblin
   portrait: {fileID: -4938623408566288832, guid: f0f51bba08b7d9942b9e6a19c0d4bb67, type: 3}
   maxHP: 1600
-  counterAttackDamage: 25
+  counterAttackDamage: 27
   movesPerCounterAttack: 3
